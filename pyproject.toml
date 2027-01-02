@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Daily batch pipeline that tracks major US stocks and ETFs, with replayable snapshots"
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = ["requests>=2.32"]
 
 [dependency-groups]
 dev = [

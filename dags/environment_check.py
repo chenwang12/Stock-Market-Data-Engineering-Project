@@ -19,6 +19,7 @@ def environment_check():
     def check_storage(ticker_count: int) -> None:
         from market_tracker import settings
 
+        settings.data_dir().mkdir(parents=True, exist_ok=True)
         probe = settings.data_dir() / ".write_check"
         probe.write_text(str(ticker_count))
         try:

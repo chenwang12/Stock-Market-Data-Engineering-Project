@@ -8,3 +8,7 @@ at the end, a folder without a manifest is unfinished, even if the process crash
 "in progress" written at the start could be left behind and become wrong.
 
 **Cost.** Finding unfinished batches means looking for folders without a manifest.
+
+**Also stored.** `request.json` is written when a batch opens. It fixes the tickers and dates the
+batch needs, so a retry asks for the same things even if the watchlist has changed. It is a record
+of the request, not a status.

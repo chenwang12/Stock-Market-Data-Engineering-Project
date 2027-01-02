@@ -16,12 +16,19 @@ x-airflow: &airflow
     PYTHONPATH: /opt/airflow/src
     MARKET_TRACKER_HOME: /opt/airflow
     TIINGO_API_KEY: ${TIINGO_API_KEY:-}
+    TIINGO_BASE_URL: ${TIINGO_BASE_URL:-}
+    ALERT_EMAIL_FROM: ${ALERT_EMAIL_FROM:-}
+    ALERT_EMAIL_APP_PASSWORD: ${ALERT_EMAIL_APP_PASSWORD:-}
+    ALERT_EMAIL_TO: ${ALERT_EMAIL_TO:-}
   volumes:
     - ./dags:/opt/airflow/dags:ro
     - ./src:/opt/airflow/src:ro
     - ./dbt:/opt/airflow/dbt
     - ./data:/opt/airflow/data
     - ./logs:/opt/airflow/logs
+    - ./.git:/opt/airflow/.git:ro
+  extra_hosts:
+    - host.docker.internal:host-gateway
   restart: unless-stopped
   depends_on: &airflow-depends-on
     airflow-init:
@@ -44,7 +51,10 @@ services:
 
   airflow-init:
     <<: *airflow
-    command: db migrate
+    command:
+      - bash
+      - -c
+      - airflow db migrate && airflow pools set bronze 1 "One task at a time works on batches"
     restart: "no"
     depends_on:
       postgres:
