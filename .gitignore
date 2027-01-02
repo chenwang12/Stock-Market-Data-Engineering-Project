@@ -1,0 +1,24 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.p8
+
+# Real market data stays private (see README: Data license)
+/data/*
+!/data/.gitkeep
+
+# Local state
+/logs/*
+!/logs/.gitkeep
+*.duckdb
+*.duckdb.wal
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+.DS_Store

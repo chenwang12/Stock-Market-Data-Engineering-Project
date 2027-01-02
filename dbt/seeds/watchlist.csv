@@ -1,0 +1,16 @@
+ticker,name,category,is_benchmark
+AAPL,Apple,Technology and communication,false
+MSFT,Microsoft,Technology and communication,false
+NVDA,NVIDIA,Technology and communication,false
+GOOGL,Alphabet Class A,Technology and communication,false
+META,Meta Platforms,Technology and communication,false
+AMZN,Amazon,Consumer,false
+TSLA,Tesla,Consumer,false
+WMT,Walmart,Consumer,false
+COST,Costco,Consumer,false
+LLY,Eli Lilly,"Health, payments and energy",false
+V,Visa Class A,"Health, payments and energy",false
+XOM,Exxon Mobil,"Health, payments and energy",false
+SPY,SPDR S&P 500 ETF,Market ETF,true
+QQQ,Invesco QQQ Trust,Market ETF,false
+IWM,iShares Russell 2000 ETF,Market ETF,false
